@@ -1,0 +1,58 @@
+name: Render FreeCAD Models
+
+on:
+  push:
+    paths:
+      - '**.FCStd'
+      - '**.fcstd'
+      - '.github/workflows/render-freecad.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies for headless rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libosmesa6 curl jq
+
+      - name: Install latest F3D (v4.0+)
+        run: |
+          URL=$(curl -s https://github.com \
+
+            | jq -r '.assets[] | select(.name | test("Linux-x86_64\\.tar\\.xz$")) | .browser_download_url')
+          curl -L "$URL" -o f3d.tar.xz
+          mkdir -p /opt/f3d
+          tar -xf f3d.tar.xz -C /opt/f3d --strip-components=1
+          sudo ln -s /opt/f3d/bin/f3d /usr/local/bin/f3d
+
+      - name: Render .FCStd files to PNG
+        run: |
+          find . -type f \( -iname "*.fcstd" \) | while read -r file; do
+            out="${file%.*}.png"
+            echo "Rendering $file -> $out"
+            f3d "$file" \
+              --output="$out" \
+              --rendering-backend=egl \
+              --resolution=1200,900 \
+              --up=+Z \
+              --no-background \
+              --axis=false \
+              --grid=false
+          done
+
+      - name: Commit and push renders
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add '*.png'
+          git diff --staged --quiet || git commit -m "chore: update FreeCAD F3D renders"
+          git push
+
