@@ -26,7 +26,6 @@ jobs:
       - name: Install latest F3D (v4.0+)
         run: |
           URL=$(curl -s https://github.com \
-
             | jq -r '.assets[] | select(.name | test("Linux-x86_64\\.tar\\.xz$")) | .browser_download_url')
           curl -L "$URL" -o f3d.tar.xz
           mkdir -p /opt/f3d
