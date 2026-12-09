@@ -3,6 +3,9 @@
 This is a custom design for a tablet and phone holder in a Toyota Prius 2013.  
 They hook into each other in multiple ways and thus can be used together to have both at the dashboard.  
 
+![3D Model](./CarTabletHolder.png)  
+
+
 ## The main part:
 ![Holder](./documentation/CarTabletHolder_Base.png)
 
