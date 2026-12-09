@@ -26,6 +26,7 @@ On the right hand side:
 On the back of the tablet:  
 This may be a good place when your tablet gets its internet connection through the hotspot on your phone.  
 Having the phone high up in the car, close to the windshield may give you better cell phone connectivity.  
+The phone sits a bit higher than the phone so that you can still see notifications pop up on the phone.  
 ![On the back (right hand side)](./documentation/CarTabletHolder_TabletAndPhoneCombined2-1.png)  
 ...and it works just as well on the left hand side of the tablet:  
 ![On the back (left hand side)](./documentation/CarTabletHolder_TabletAndPhoneCombined2-2.png)  
