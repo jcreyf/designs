@@ -34,17 +34,21 @@ jobs:
 
       - name: Render .FCStd files to PNG
         run: |
+          mkdir -p documentation
           find . -type f \( -iname "*.fcstd" \) | while read -r file; do
-            out="${file%.*}.png"
-            echo "Rendering $file -> $out"
+            out="$(basename "${file%.*}").png"
+            echo "Rendering $file -> documentation/$out"
             f3d "$file" \
-              --output="$out" \
+              --output="documentation/$out" \
               --rendering-backend=egl \
               --resolution=1200,900 \
               --up=+Z \
               --no-background \
               --axis=false \
               --grid=false
+            if [ ! -f README.md ]; then
+              printf '![3D Model](./documentation/%s)\n' "$out" > README.md
+            fi
           done
 
       - name: Commit and push renders
@@ -52,6 +56,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add '*.png'
+          if [ -f README.md ]; then
+            git add README.md
+          fi
           git diff --staged --quiet || git commit -m "chore: update FreeCAD F3D renders"
           git push
 
