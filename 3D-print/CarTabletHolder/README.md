@@ -7,8 +7,10 @@ They hook into each other in multiple ways and thus can be used together to have
 ![Holder](./documentation/CarTabletHolder_Base.png)
 
 #### With phone connector:
-![With base phone connector](./documentation/CarTabletHolder_WithPhoneConnector-base.png)
-![With phone connector and cradle](./documentation/CarTabletHolder_WithPhoneConnector.png)
+**Using a magnetic Qi charger sitting in the adapter:**  
+![With base phone connector](./documentation/CarTabletHolder_WithPhoneConnector-base.png)  
+**...or using the phone cradle adapter:**  
+![With phone connector and cradle](./documentation/CarTabletHolder_WithPhoneConnector.png)  
 
 #### With tablet connector:
 ![With tablet connector](./documentation/CarTabletHolder_WithTabletConnector.png)
