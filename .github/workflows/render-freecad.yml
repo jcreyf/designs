@@ -33,6 +33,7 @@ jobs:
           sudo ln -s /opt/f3d/bin/f3d /usr/local/bin/f3d
 
       - name: Render .FCStd files to PNG
+        # F3D CLI options: https://f3d.app/docs/user/OPTIONS/
         run: |
           find . -type f \( -iname "*.fcstd" \) | while read -r file; do
             project_dir="$(dirname "$file")"
@@ -57,9 +58,9 @@ jobs:
       - name: Commit and push renders
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add '*.png'
           find . -type f -name README.md -not -path './.git/*' -print0 | xargs -0 -r git add --
-          git diff --staged --quiet || git commit -m "chore: update FreeCAD F3D renders"
+          git diff --staged --quiet || git commit -m "workflow: adding auto-generated render of FreeCAD F3D 3D model"
           git push
 
