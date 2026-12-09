@@ -34,20 +34,23 @@ jobs:
 
       - name: Render .FCStd files to PNG
         run: |
-          mkdir -p documentation
           find . -type f \( -iname "*.fcstd" \) | while read -r file; do
-            out="$(basename "${file%.*}").png"
-            echo "Rendering $file -> documentation/$out"
+            project_dir="$(dirname "$file")"
+            documentation_dir="$project_dir/documentation"
+            readme="$project_dir/README.md"
+            out="$(basename "${file%.*}")_f3d.png"
+            mkdir -p "$documentation_dir"
+            echo "Rendering $file -> $documentation_dir/$out"
             f3d "$file" \
-              --output="documentation/$out" \
+              --output="$documentation_dir/$out" \
               --rendering-backend=egl \
               --resolution=1200,900 \
               --up=+Z \
               --no-background \
               --axis=false \
               --grid=false
-            if [ ! -f README.md ]; then
-              printf '![3D Model](./documentation/%s)\n' "$out" > README.md
+            if [ ! -f "$readme" ]; then
+              printf '![3D Model](./documentation/%s)\n' "$out" > "$readme"
             fi
           done
 
@@ -56,9 +59,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add '*.png'
-          if [ -f README.md ]; then
-            git add README.md
-          fi
+          find . -type f -name README.md -not -path './.git/*' -print0 | xargs -0 -r git add --
           git diff --staged --quiet || git commit -m "chore: update FreeCAD F3D renders"
           git push
 
